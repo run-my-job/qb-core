@@ -7,23 +7,25 @@ name: Mark stale issues and pull requests
 
 on:
   schedule:
-  - cron: '41 15 * * *'
+    - cron: '41 15 * * *'
 
 jobs:
   stale:
 
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       issues: write
       pull-requests: write
 
     steps:
-    - uses: actions/stale@v5
-      with:
-        repo-token: ${{ secrets.GITHUB_TOKEN }}
-        stale-issue-message: 'This issue has had 60 days of inactivity & will close within 7 days'
-        stale-pr-message: 'This PR has had 60 days of inactivity & will close within 7 days'
-        close-issue-label: 'Stale Closed'
-        close-pr-label: 'Stale Closed'
-        exempt-issue-labels: 'Suggestion'
-        exempt-pr-labels: 'Suggestion'
+      - uses: actions/stale@v5
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          stale-issue-message: 'This issue has had 60 days of inactivity & will close
+            within 7 days'
+          stale-pr-message: 'This PR has had 60 days of inactivity & will close within
+            7 days'
+          close-issue-label: 'Stale Closed'
+          close-pr-label: 'Stale Closed'
+          exempt-issue-labels: 'Suggestion'
+          exempt-pr-labels: 'Suggestion'
